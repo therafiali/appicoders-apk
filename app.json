@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "appicoders-app",
-    "slug": "appicoders-app",
+    "slug": "appicoders-test",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -44,6 +44,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "bc5e2c6b-0b56-44bd-9eb3-6ef67a4be5bc"
+      }
+    },
+    "owner": "therafiali"
   }
 }
