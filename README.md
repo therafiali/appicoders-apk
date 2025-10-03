@@ -1,50 +1,80 @@
-# Welcome to your Expo app 👋
+# React Native Coding Test: Persisted Login with Redux  
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 📌 Objective  
+A simple React Native app built with **Expo** where a user can log in with a test account. The login state persists even after the app is fully closed and reopened, using **Redux Toolkit** and **redux-persist**.  
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 Features  
+- **State management** with `@reduxjs/toolkit`  
+- **Persisted authentication state** with `redux-persist` + `@react-native-async-storage/async-storage`  
+- **Login screen** with email & password fields  
+- **Test account** (hardcoded for validation)  
+  - Email: `test@example.com`  
+  - Password: `123456`  
+- Auto-fill option for test account credentials  
+- **Home screen** with a personalized welcome message (Name + Email)  
+- **Logout button** that clears persisted state and redirects back to login  
+- **Cold start behavior** → After logging in, even if the app is closed/reopened, user remains logged in  
 
-   ```bash
+---
+
+## 🛠️ Tech Stack & Libraries  
+- [Expo](https://expo.dev/) – React Native framework  
+- [Redux Toolkit](https://redux-toolkit.js.org/) – State management  
+- [redux-persist](https://github.com/rt2zz/redux-persist) – Persisting Redux store  
+- [AsyncStorage](https://github.com/react-native-async-storage/async-storage) – Local storage for persisting login state  
+- [expo-router](https://expo.github.io/router/docs) – File-based navigation  
+
+---
+
+## 📂 Project Structure  
+```
+app/
+ ├── _layout.tsx         # Root layout with Redux + Persist integration
+ ├── login.tsx           # Login screen with test account option
+ ├── home.tsx            # Home screen (welcome + logout)
+ └── store/
+      ├── store.ts       # Redux store + persistence setup
+      └── slices/
+           └── authSlice.ts   # Authentication slice
+```
+
+---
+
+## ⚡ Setup & Run Instructions  
+
+1. Clone this repository or unzip the provided folder  
+   ```sh
+   git clone <repo-url>
+   cd project-folder
+   ```
+
+2. Install dependencies  
+   ```sh
    npm install
    ```
 
-2. Start the app
-
-   ```bash
+3. Start the app  
+   ```sh
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Open on:  
+   - Android: Scan QR code in Expo Go app  
+   - iOS: Scan QR code in Camera app  
+   - Web: Press `w` in terminal  
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## ✅ Usage Flow  
+1. Open the app → Login screen appears.  
+2. Enter test credentials OR tap the test account box to auto-fill details:  
+   - **Email:** `test@example.com`  
+   - **Password:** `123456`  
+3. Press **Login** → Redirected to Home screen.  
+4. Kill/close the app → Reopen → You stay logged in.  
+5. Press **Logout** → Login state clears → Back to login screen.  
 
-## Get a fresh project
+---
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
